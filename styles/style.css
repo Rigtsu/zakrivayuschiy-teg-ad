@@ -5,7 +5,12 @@
   font-variation-settings: "wght" var(--text-weight);
   background: var(--page-background) fixed center / cover;
 }
-.content-width { width: min(100%, var(--content-width)); margin-inline: auto; }
+
+.content-width {
+  width: min(100%, var(--content-width));
+  margin-inline: auto;
+}
+
 .header {
   display: grid;
   justify-items: center;
@@ -18,12 +23,41 @@
   font-family: var(--accent-font);
   background: var(--surface);
 }
-.header__logo { font-size: clamp(37px, 5vi, 65px); }
-.header h1 { font-size: clamp(14px, 2vi, 23px); font-weight: normal; }
-.card { margin-block-end: 50px; border: 2px solid; background: var(--surface); }
-.card__title { padding: 4px 10px; font-size: 18px; font-variation-settings: "wght" var(--title-weight); }
-.card__media { position: relative; overflow: hidden; border-block: 2px solid; }
-.card__image { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
+
+.header__logo {
+  font-size: clamp(37px, 5vi, 65px);
+}
+
+.header h1 {
+  font-size: clamp(14px, 2vi, 23px);
+  font-weight: normal;
+}
+
+.card {
+  margin-block-end: 50px;
+  border: 2px solid;
+  background: var(--surface);
+}
+
+.card__title {
+  padding: 4px 10px;
+  font-size: 18px;
+  font-variation-settings: "wght" var(--title-weight);
+}
+
+.card__media {
+  position: relative;
+  overflow: hidden;
+  border-block: 2px solid;
+}
+
+.card__image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
 .card__label {
   position: absolute;
   inset-block-start: 25px;
@@ -33,12 +67,33 @@
   mix-blend-mode: hard-light;
   text-shadow: 1px 0 var(--label-stroke), -1px 0 var(--label-stroke), 0 1px var(--label-stroke), 0 -1px var(--label-stroke);
 }
+
 @supports (-webkit-text-stroke: 1px white) {
-  .card__label { -webkit-text-stroke: 1px var(--label-stroke); text-shadow: none; }
+  .card__label {
+    -webkit-text-stroke: 1px var(--label-stroke);
+    text-shadow: none;
+  }
 }
-.card__content { display: grid; gap: 25px; padding: 25px; font-size: 18px; line-height: 21px; }
-.card__actions { display: flex; justify-content: flex-end; align-items: center; gap: 6px; }
-.button, .card__icon-button { cursor: pointer; }
+
+.card__content {
+  display: grid;
+  gap: 25px;
+  padding: 25px;
+  font-size: 18px;
+  line-height: 21px;
+}
+
+.card__actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 6px;
+}
+
+.button, .card__icon-button {
+  cursor: pointer;
+}
+
 .button {
   position: relative;
   overflow: hidden;
@@ -49,7 +104,12 @@
   font: 14px var(--accent-font);
   transition: box-shadow .3s ease;
 }
-.button:focus { outline: none; box-shadow: 2px 2px var(--ink); }
+
+.button:focus {
+  outline: none;
+  box-shadow: 2px 2px var(--ink);
+}
+
 .button::before {
   position: absolute;
   inset: 0;
@@ -58,27 +118,127 @@
   transform: translateX(-100%);
   transition: transform .5s ease-in-out;
 }
-.button:hover::before { transform: translateX(0); }
-.button__text { position: relative; color: var(--button-text-color); mix-blend-mode: difference; }
-.card__like-button { min-width: 130px; }
-.card__icon-button { display: grid; place-items: center; border: 2px solid transparent; padding: 0; background: transparent; transition: border-color .3s ease; }
-.card__icon-button:focus { outline: none; }
-.card__icon-button:focus-visible { border-color: var(--ink); }
-.save-button { display: flex; margin-inline: auto; padding: 15px 20px; }
-.save-dialog { display: none; max-width: min(90vi, 355px); padding: 30px; border: 2px solid; font: 14px/1.5 var(--accent-font); text-transform: uppercase; }
-.save-dialog[open] { display: grid; gap: 30px; }
-.save-dialog::backdrop { background: rgb(0 0 0 / 75%); }
-.save-dialog .button { width: 100%; }
-@media (width <= 375px) {
-  .card__label { inset-inline-end: 13px; }
+
+.button:hover::before {
+  transform: translateX(0);
 }
 
-.save-button { align-items: center; justify-content: center; gap: 8px; }
-.save-button__icon { position: relative; flex: none; color: var(--button-text-color); mix-blend-mode: difference; }
-.save-dialog[open] { grid-template-columns: 39px 1fr; align-items: center; column-gap: 20px; }
-.save-dialog form { grid-column: 1 / -1; }
+.button__text {
+  position: relative;
+  color: var(--button-text-color);
+  mix-blend-mode: difference;
+}
+
+.card__like-button {
+  min-width: 130px;
+}
+
+.card__icon-button {
+  display: grid;
+  place-items: center;
+  border: 2px solid transparent;
+  padding: 0;
+  background: transparent;
+  transition: border-color .3s ease;
+}
+
+.card__icon-button:focus {
+  outline: none;
+}
+
+.card__icon-button:focus-visible {
+  border-color: var(--ink);
+}
+
+.save-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-inline: auto;
+  padding: 15px 20px;
+}
+
+.save-dialog {
+  display: none;
+  max-width: min(90vi, 355px);
+  padding: 30px;
+  border: 2px solid;
+  font: 14px/1.5 var(--accent-font);
+  text-transform: uppercase;
+}
+
+.save-dialog[open] {
+  display: grid;
+  gap: 30px;
+  grid-template-columns: 39px 1fr;
+  align-items: center;
+  column-gap: 20px;
+}
+
+.save-dialog::backdrop {
+  background: rgb(0 0 0 / 75%);
+}
+
+.save-dialog .button {
+  width: 100%;
+}
 
 @media (width <= 375px) {
-  .save-button { flex-direction: column; }
-  .save-button__icon { width: 28px; height: 28px; }
+  .card__label {
+    inset-inline-end: 13px;
+  }
+}
+
+.save-button__icon {
+  position: relative;
+  flex: none;
+  color: var(--button-text-color);
+  mix-blend-mode: difference;
+}
+
+.save-dialog form {
+  grid-column: 1 / -1;
+}
+
+@media (width <= 375px) {
+  .save-button {
+    flex-direction: column;
+  }
+  .save-button__icon {
+    width: 28px;
+    height: 28px;
+  }
+}
+
+.card__image--1 {
+  filter: saturate(.96);
+}
+
+.card__image--2 {
+  filter: sepia(.08);
+}
+
+.card__image--3 {
+  filter: saturate(1.12);
+}
+
+.card__image--4 {
+  filter: hue-rotate(5deg);
+}
+
+.card__image--5 {
+  filter: contrast(1.06);
+}
+
+.card__image--6 {
+  filter: brightness(.96);
+}
+
+.card__image--7 {
+  filter: blur(1px);
+}
+
+.card__image--8 {
+  filter: saturate(1.08) contrast(1.04);
 }
