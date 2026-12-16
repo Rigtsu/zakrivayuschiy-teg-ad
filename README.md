@@ -5,3 +5,5 @@
 ## Запуск
 
 Откройте `index.html` в браузере.
+
+[Открыть сайт](https://rigtsu.github.io/zakrivayuschiy-teg-ad/)
